@@ -1,0 +1,30 @@
+pipeline:
+  name: newbb-pipeline
+  identifier: newbbpipeline
+  projectIdentifier: default_project
+  orgIdentifier: default
+  tags: {}
+  stages:
+    - stage:
+        name: Build
+        identifier: Build
+        description: ""
+        type: Custom
+        spec:
+          execution:
+            steps:
+              - step:
+                  type: ShellScript
+                  name: Hello
+                  identifier: Hello
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    source:
+                      type: Inline
+                      spec:
+                        script: echo "Hello from Harness"
+                    environmentVariables: []
+                    outputVariables: []
+                  timeout: 10m
+        tags: {}
